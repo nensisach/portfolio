@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #10243A;
+  --color-navy-deep: #0B1929;
+  --color-navy-light: #193452;
+  --color-charcoal: #252B32;
+  --color-warm-white: #F8F8F5;
+  --color-stone-band: #F0EFEA;
+  --color-hairline: #DAD9D0;
+  --color-muted: #5A626B;
+  --color-muted-soft: #777F87;
+  --color-bronze: #B69A70;
+  --color-bronze-text: #8F7146;
+
+  --font-display: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-warm-white);
+    color: var(--color-charcoal);
+    scroll-padding-top: 84px;
+  }
+
+  h1, h2, h3, .font-serif-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-bronze-text);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle architectural drafting grid texture for editorial plates */
+.drafting-grid {
+  background-image:
+    linear-gradient(to right, rgba(16, 36, 58, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 36, 58, 0.055) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.drafting-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(182, 154, 112, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(182, 154, 112, 0.09) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
